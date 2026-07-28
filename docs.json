@@ -22,6 +22,7 @@
         "group": "Platform",
         "pages": [
           "architecture",
+          "stack-ownership",
           "deployment",
           "integrations",
           "security",
