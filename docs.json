@@ -2,6 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Project TITAN",
+  "description": "The private commerce operating system for Zombie Land Apparels",
   "colors": {
     "primary": "#30E3CA",
     "light": "#7EC8FF",
@@ -15,6 +16,16 @@
         "pages": [
           "index",
           "quickstart"
+        ]
+      },
+      {
+        "group": "Platform",
+        "pages": [
+          "architecture",
+          "deployment",
+          "integrations",
+          "security",
+          "titan-mobile"
         ]
       }
     ],
@@ -32,10 +43,6 @@
         }
       ]
     }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
   },
   "navbar": {
     "links": [
