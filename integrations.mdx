@@ -1,0 +1,40 @@
+---
+title: "Integrations"
+description: "Approved integration roles and boundaries across the TITAN platform"
+---
+
+# Integrations
+
+TITAN connects external services through explicit adapters. Every integration must have a defined owner, purpose, credentials policy, failure mode, and source-of-truth boundary.
+
+## Current platform roles
+
+| Platform | TITAN role |
+|---|---|
+| GitHub | Source control, pull requests, release evidence |
+| Vercel | TITAN web hosting and preview deployments |
+| Shopify | Storefront, catalog, checkout, orders, customers |
+| Neon/PostgreSQL | Transactional system of record |
+| Redis | Cache, rate limits, locks, queues, ephemeral state |
+| n8n | Workflow automation and scheduled orchestration |
+| Airtable | Operational views and controlled business workflows |
+| Figma | Product and design-system source files |
+| Mintlify | Published technical and operational documentation |
+| Weaviate | Semantic retrieval and vector search when activated |
+
+## Integration contract
+
+Each adapter must define:
+
+- authentication method;
+- required permissions and least-privilege scope;
+- inbound and outbound data shapes;
+- retry, timeout, and rate-limit behavior;
+- idempotency strategy;
+- audit evidence;
+- reconciliation process;
+- kill switch and escalation owner.
+
+## Source-of-truth rule
+
+An integration may mirror or index data, but it must not silently become a second authority. Transactional commerce state belongs in the designated system of record. Semantic indexes, spreadsheets, dashboards, and caches are derived views unless explicitly promoted through an architectural decision.
