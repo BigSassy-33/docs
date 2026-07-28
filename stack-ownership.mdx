@@ -1,0 +1,78 @@
+---
+title: "Stack Ownership and Boundaries"
+description: "Authoritative ownership map for Project TITAN services, data, deployments, and integrations."
+---
+
+# Stack Ownership and Boundaries
+
+Project TITAN uses one authoritative owner for each capability. A service may integrate with another service, but it must not silently duplicate that service's responsibility.
+
+<Warning>
+Do not connect a new platform until its owner, data contract, environment variables, failure mode, and decommission path are documented here.
+</Warning>
+
+## System of record
+
+| Capability | Authoritative owner | Responsibility |
+|---|---|---|
+| Source code | GitHub | Repositories, branches, pull requests, reviews, release history |
+| Web deployment | Vercel | Production and preview deployment of the TITAN web application |
+| Commerce storefront | Shopify | Products, storefront, checkout, customer-facing commerce workflows |
+| Relational data | Neon PostgreSQL | Durable transactional and application data |
+| Cache and ephemeral state | Redis | Caching, rate limits, queues, temporary coordination state |
+| DNS and edge security | Cloudflare | DNS, TLS, CDN, WAF, rate limiting, and Zero Trust controls |
+| Documentation | Mintlify + `BigSassy-33/docs` | Published operating, architecture, security, and integration documentation |
+| Workflow automation | n8n | Approved event-driven and scheduled automation workflows |
+| Operational workspace | Airtable | Human-readable operational records that are not authoritative transactional data |
+| Product design | Figma | UI design source, design reviews, components, and prototypes |
+| Vector search | Weaviate | Semantic search and retrieval when explicitly enabled |
+
+## Non-duplication rules
+
+- PostgreSQL remains the source of truth for transactional application data.
+- Airtable may mirror operational views but must not become the hidden production database.
+- Redis must not hold irreplaceable business records.
+- Weaviate must not replace PostgreSQL for orders, customers, inventory, permissions, or financial records.
+- Shopify owns storefront commerce; TITAN orchestrates and observes it through approved APIs and webhooks.
+- Vercel deploys the web application; Cloudflare protects and routes traffic but does not duplicate the application deployment.
+- Mintlify publishes documentation from the dedicated `docs` repository. Application code remains in `titan-commerce-os`.
+
+## Environment boundaries
+
+| Environment | Purpose | Data policy |
+|---|---|---|
+| Development | Local engineering and isolated testing | Synthetic or approved test data only |
+| Preview | Pull-request and branch validation | No production secrets unless explicitly required and restricted |
+| Production | Live owner-operated TITAN system | Production secrets, audited integrations, fail-closed security |
+
+Production credentials must be stored in the deployment platform's encrypted environment-variable system. Secrets must never be committed to GitHub, included in screenshots, or placed in public documentation.
+
+## Integration contract
+
+Every integration must define:
+
+1. **Owner** — the service responsible for the capability.
+2. **Authentication** — API key, OAuth, service account, or signed webhook.
+3. **Direction** — which system initiates and which system receives.
+4. **Data scope** — exact records and fields exchanged.
+5. **Retry policy** — timeout, retry limit, idempotency, and dead-letter handling.
+6. **Observability** — logs, alerts, and health checks.
+7. **Failure behavior** — fail open, fail closed, or degraded mode.
+8. **Removal path** — how to disable the integration without corrupting data.
+
+## Current deployment map
+
+```text
+GitHub
+  ├─ titan-commerce-os ──> Vercel ──> TITAN Web / TITAN Mobile
+  └─ docs ───────────────> Mintlify ──> TITAN Documentation
+
+Shopify <── approved API/webhook contracts ──> TITAN
+Neon PostgreSQL <── application data layer ──> TITAN
+Redis <── cache/queue/session support ──> TITAN
+Cloudflare <── DNS/TLS/edge security ──> public endpoints
+```
+
+## Change-control rule
+
+Any pull request that changes infrastructure, authentication, data ownership, or an external integration must update the relevant TITAN documentation in the same release. Documentation drift is treated as a release defect.
