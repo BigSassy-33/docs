@@ -1,0 +1,62 @@
+---
+title: "Architecture"
+description: "The production architecture and ownership boundaries for Project TITAN"
+---
+
+# TITAN Architecture
+
+Project TITAN is a private commerce operating system for Zombie Land Apparels. It coordinates commerce, operations, automation, AI, data, brand systems, and executive control through explicit service boundaries.
+
+## System map
+
+```text
+Owner devices
+  |
+  v
+TITAN Web / TITAN Mobile
+  |
+  v
+TITAN API and orchestration layer
+  |-- Commerce services
+  |-- Agent and automation services
+  |-- Integration adapters
+  |-- Audit and policy controls
+  |
+  +--> PostgreSQL / Neon
+  +--> Redis
+  +--> Shopify
+  +--> Vercel
+  +--> n8n
+  +--> Airtable
+  +--> Weaviate
+```
+
+## Core principles
+
+- One canonical source of truth per data domain.
+- Server-only credentials remain outside browsers and source control.
+- External platforms connect through adapters rather than direct coupling.
+- Every production mutation is authenticated, scoped, auditable, and idempotent where required.
+- Documentation changes with implementation, not afterward.
+
+## Ownership boundaries
+
+### TITAN Web
+
+Provides the owner-facing interface, mission control, and mobile web experience.
+
+### TITAN API
+
+Owns business rules, authenticated mutations, integration orchestration, and policy enforcement.
+
+### Data layer
+
+PostgreSQL is the transactional system of record. Redis is reserved for cache, rate limiting, queues, locks, and ephemeral coordination. Vector storage is used only for semantic retrieval and does not replace transactional records.
+
+### Commerce platforms
+
+Shopify remains the storefront and order channel. TITAN coordinates catalog, order, fulfillment, customer, and reporting workflows through controlled integrations.
+
+## Deployment rule
+
+A service is not production-ready until its environment variables, health checks, logs, rollback path, and ownership documentation are complete.
