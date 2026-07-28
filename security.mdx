@@ -1,0 +1,35 @@
+---
+title: "Security and Authentication"
+description: "The minimum security controls required across Project TITAN"
+---
+
+# Security and Authentication
+
+TITAN is private and owner-operated by default. Public access must be explicitly designed, reviewed, and isolated from owner-only administration.
+
+## Baseline controls
+
+- Fail closed when required authentication configuration is missing.
+- Keep API tokens, passwords, session secrets, and provider credentials server-only.
+- Apply least-privilege permissions to every connected platform.
+- Require HTTPS for production traffic.
+- Use secure, HttpOnly cookies for owner sessions.
+- Validate request origins for state-changing browser requests.
+- Scope every read and mutation to the correct owner or organization.
+- Record security-relevant mutations in an audit trail.
+
+## Secret lifecycle
+
+1. Generate secrets using cryptographically secure randomness.
+2. Store them in approved environment or secret-management systems.
+3. Never commit them to GitHub or documentation.
+4. Rotate immediately after exposure or unauthorized access.
+5. Revoke obsolete credentials when an integration is removed.
+
+## Production access
+
+Administrative tools should use owner-only authentication and, where supported, multi-factor authentication. Service accounts must be separate from personal credentials when the platform supports them.
+
+## Incident rule
+
+When a credential may have been exposed, assume compromise until rotation and verification are complete. Record the affected systems, rotate dependent credentials, invalidate active sessions, and verify logs for unexpected activity.
