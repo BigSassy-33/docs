@@ -1,11 +1,11 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Project TITAN",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#30E3CA",
+    "light": "#7EC8FF",
+    "dark": "#0B0F14"
   },
   "favicon": "/favicon.svg",
   "navigation": {
@@ -21,14 +21,14 @@
     "global": {
       "anchors": [
         {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
+          "anchor": "TITAN Repository",
+          "href": "https://github.com/BigSassy-33/titan-commerce-os",
+          "icon": "github"
         },
         {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
+          "anchor": "TITAN Web",
+          "href": "https://titan-commerce-os-web.vercel.app",
+          "icon": "globe"
         }
       ]
     }
@@ -40,14 +40,14 @@
   "navbar": {
     "links": [
       {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
+        "label": "Zombie Land Apparels",
+        "href": "https://titan-marketplace-2.myshopify.com"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Open TITAN",
+      "href": "https://titan-commerce-os-web.vercel.app/mobile"
     }
   },
   "contextual": {
@@ -56,7 +56,6 @@
       "view",
       "chatgpt",
       "claude",
-      "perplexity",
       "mcp",
       "cursor",
       "vscode"
@@ -64,9 +63,7 @@
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/BigSassy-33"
     }
   }
 }
