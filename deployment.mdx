@@ -1,0 +1,48 @@
+---
+title: "Deployment and Environments"
+description: "How TITAN moves safely from code to production"
+---
+
+# Deployment and Environments
+
+TITAN uses separate development, preview, and production environments. Production credentials must never be copied into source control or exposed through public environment-variable prefixes.
+
+## Environment model
+
+- **Development** — local implementation and automated tests.
+- **Preview** — branch and pull-request validation using isolated deployments.
+- **Production** — owner-approved releases using protected secrets and stable domains.
+
+## Current web deployment
+
+The TITAN web application is deployed through Vercel from the `titan-commerce-os` repository. The application root is `apps/web`.
+
+## Required controls
+
+1. Build and type checks must pass.
+2. Required environment variables must exist before release.
+3. Health endpoints must return successful responses.
+4. Authentication must fail closed when configuration is incomplete.
+5. Production changes require a rollback path.
+6. Deployment evidence must be retained in logs or release records.
+
+## Secret handling
+
+- Store secrets in the deployment platform or approved secret manager.
+- Never commit `.env` files containing live credentials.
+- Never expose server credentials with a `NEXT_PUBLIC_` prefix.
+- Rotate secrets after accidental disclosure.
+- Use different credentials for preview and production whenever supported.
+
+## Release sequence
+
+```text
+Feature branch
+  -> automated validation
+  -> preview deployment
+  -> architectural review
+  -> merge to main
+  -> production deployment
+  -> health verification
+  -> release record
+```
