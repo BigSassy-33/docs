@@ -1,0 +1,28 @@
+---
+title: "TITAN Mobile"
+description: "The private owner mobile experience and control-plane boundaries"
+---
+
+# TITAN Mobile
+
+TITAN Mobile is the owner-only mobile interface for Project TITAN. It is designed as a private web application for iPhone and as an Android-first path toward a launcher and future device program.
+
+## Current scope
+
+- Private owner authentication.
+- Mobile command center and status surfaces.
+- Secure server-side access to TITAN APIs.
+- Home Screen installation on iPhone.
+- Android launcher source for a future signed application.
+
+## Security boundary
+
+TITAN Mobile does not expose owner API credentials to the browser. Sessions use secure cookies, responses avoid persistent caching, and unauthenticated requests are redirected to the private login flow.
+
+## Telecom boundary
+
+TITAN does not operate radio towers or independently provide regulated carrier service. Phone numbers, SIM/eSIM provisioning, emergency routing, and network access remain with licensed carriers. Any future carrier integration must use approved APIs, verified webhooks, step-up authentication, audit evidence, and a kill switch.
+
+## Release gate
+
+Carrier-changing actions remain disabled until a licensed provider supplies supported owner-account APIs and the integration passes security, reconciliation, and operational review.
